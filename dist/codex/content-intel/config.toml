@@ -1,0 +1,20 @@
+[skill]
+name = "content-intel"
+version = "1.0.0"
+author = "content-intel"
+description = """
+Research, verify and create Instagram-optimized content from any URL or
+pasted link. Extracts content from YouTube, Instagram, Facebook or articles,
+fact-checks every claim using free sources (Reuters, AP, Snopes, PolitiFact,
+Wikipedia), does deep research, then writes an expert 30-year copywriter
+script and outputs Image post brief, Carousel slides, or Video
+(Remotion-ready JSON) with captions and hashtags. Use when user drops or
+pastes a URL and wants content created, or says "fact check this [url]",
+"verify this [url]", "is this real [url]", "create content from [url]",
+"make Instagram post from [url]", "write script for [url]", "check this
+news [url]", "research this link". Do NOT use for code research, debugging,
+general questions, or requests without a URL or content to analyze.
+"""
+
+[tools]
+allowed = ["shell", "file_read", "file_write", "web_search", "web_fetch"]

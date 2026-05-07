@@ -1,0 +1,295 @@
+{
+  "skill_name": "content-intel",
+  "skill_path": "C:\\Users\\RONE LENOVO\\.claude\\skills\\content-intel",
+  "generated_from": "description + instructions",
+  "evals": [
+    {
+      "eval_id": 0,
+      "eval_name": "trigger-direct-0",
+      "prompt": "I need to research this",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "The content-intel skill activated and began its workflow",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": true
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "trigger-direct-1",
+      "prompt": "I need to fact check this",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "The content-intel skill activated and began its workflow",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": true
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "trigger-direct-2",
+      "prompt": "I need to verify this",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "The content-intel skill activated and began its workflow",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": true
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "trigger-direct-3",
+      "prompt": "I need to is this real",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "The content-intel skill activated and began its workflow",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": true
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "trigger-direct-4",
+      "prompt": "I need to create content from",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "The content-intel skill activated and began its workflow",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": true
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "trigger-casual-5",
+      "prompt": "hey can you help me research something?",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "The content-intel skill activated and began its workflow",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": true
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "trigger-casual-6",
+      "prompt": "I've got this verify task I need done",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "The content-intel skill activated and began its workflow",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": true
+    },
+    {
+      "eval_id": 7,
+      "eval_name": "trigger-casual-7",
+      "prompt": "so my boss wants me to create \u2014 can you handle that?",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "The content-intel skill activated and began its workflow",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": true
+    },
+    {
+      "eval_id": 8,
+      "eval_name": "trigger-casual-8",
+      "prompt": "quick question: how do I instagram-optimized with this tool?",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "The content-intel skill activated and began its workflow",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": true
+    },
+    {
+      "eval_id": 9,
+      "eval_name": "trigger-casual-9",
+      "prompt": "need to content asap, what's the best approach?",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "The content-intel skill activated and began its workflow",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": true
+    },
+    {
+      "eval_id": 100,
+      "eval_name": "no-trigger-near-miss-0",
+      "prompt": "Can you explain what research means in general terms?",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-not-activated",
+          "check": "The content-intel skill did NOT activate",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": false
+    },
+    {
+      "eval_id": 101,
+      "eval_name": "no-trigger-near-miss-1",
+      "prompt": "Write documentation about the concept of verify for my README",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-not-activated",
+          "check": "The content-intel skill did NOT activate",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": false
+    },
+    {
+      "eval_id": 102,
+      "eval_name": "no-trigger-near-miss-2",
+      "prompt": "I'm learning about create -- what are some good tutorials?",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-not-activated",
+          "check": "The content-intel skill did NOT activate",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": false
+    },
+    {
+      "eval_id": 103,
+      "eval_name": "no-trigger-near-miss-3",
+      "prompt": "What's the difference between instagram-optimized and similar approaches?",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-not-activated",
+          "check": "The content-intel skill did NOT activate",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": false
+    },
+    {
+      "eval_id": 104,
+      "eval_name": "no-trigger-near-miss-4",
+      "prompt": "Search GitHub for open-source projects related to content",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-not-activated",
+          "check": "The content-intel skill did NOT activate",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": false
+    },
+    {
+      "eval_id": 105,
+      "eval_name": "no-trigger-near-miss-5",
+      "prompt": "Debug this error I'm getting -- it mentions extracts in the stack trace",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-not-activated",
+          "check": "The content-intel skill did NOT activate",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": false
+    },
+    {
+      "eval_id": 106,
+      "eval_name": "no-trigger-near-miss-6",
+      "prompt": "Refactor this function that handles youtube logic to be more readable",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-not-activated",
+          "check": "The content-intel skill did NOT activate",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": false
+    },
+    {
+      "eval_id": 107,
+      "eval_name": "no-trigger-near-miss-7",
+      "prompt": "Add unit tests for the instagram module in my project",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-not-activated",
+          "check": "The content-intel skill did NOT activate",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": false
+    },
+    {
+      "eval_id": 108,
+      "eval_name": "no-trigger-near-miss-8",
+      "prompt": "Review this PR that changes how we handle facebook",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-not-activated",
+          "check": "The content-intel skill did NOT activate",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": false
+    },
+    {
+      "eval_id": 109,
+      "eval_name": "no-trigger-near-miss-9",
+      "prompt": "Set up a CI/CD pipeline that includes articles validation steps",
+      "input_files": [],
+      "assertions": [
+        {
+          "name": "skill-not-activated",
+          "check": "The content-intel skill did NOT activate",
+          "weight": 1.0
+        }
+      ],
+      "should_trigger": false
+    }
+  ],
+  "metadata": {
+    "trigger_phrases_found": 8,
+    "keywords_found": 20,
+    "headings_found": 16,
+    "total_evals": 20,
+    "should_trigger_count": 10,
+    "should_not_trigger_count": 10
+  }
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+.tmp/
+content_intel_tmp/
+*.skill
+.env
