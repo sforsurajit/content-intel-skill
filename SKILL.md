@@ -21,7 +21,7 @@ allowed-tools:
   - Write
 metadata:
   author: content-intel
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Content Intel — Research, Verify & Create
@@ -41,28 +41,40 @@ every word earns its place.
 
 ### Step 1: PREFLIGHT
 
+This skill runs natively in Claude Code using WebFetch and WebSearch.
+No external tools required. yt-dlp and ffmpeg are optional enhancements only.
+
 Detect input type from URL pattern:
-- `youtube.com` / `youtu.be` → video pipeline (yt-dlp + frames)
-- `instagram.com` / `fb.com` / `facebook.com` → try yt-dlp first, WebFetch fallback
+- `youtube.com` / `youtu.be` → WebFetch transcript page + optional yt-dlp upgrade
+- `instagram.com` / `fb.com` / `facebook.com` → WebFetch fallback (yt-dlp if available)
 - Any other URL → WebFetch article pipeline
 
-For video URLs verify tools are available:
+**Native-first approach (always run first):**
+```
+WebFetch "[URL]"  ← primary extraction for all URL types
+WebSearch "site:youtube.com [video title] transcript"  ← for YouTube, find transcript
+```
+
+**Optional video upgrade** — check silently, do not block on failure:
 ```bash
 yt-dlp --version 2>&1 | head -1
 ffmpeg -version 2>&1 | head -1
 ```
-If missing, note limitation and proceed with WebFetch only.
-
-Also fetch video title and duration:
-```bash
-yt-dlp --get-title --get-duration "[URL]"
-```
+If available, use them for deeper frame + transcript extraction.
+If missing, proceed with WebFetch. Do not alert the user unless extraction fails entirely.
 
 ---
 
 ### Step 2: EXTRACT
 
-**Video URLs:**
+**Video URLs (native path — no installation needed):**
+```
+WebFetch "[URL]"  ← extracts page title, description, auto-captions if exposed
+WebSearch "[video title] full transcript"  ← finds third-party transcript sites
+WebFetch top transcript result  ← read full transcript text
+```
+
+**Video URLs (enhanced path — if yt-dlp + ffmpeg available):**
 ```bash
 mkdir -p content_intel_tmp/frames
 yt-dlp --write-auto-sub --sub-lang en --skip-download -o "content_intel_tmp/content" [URL]
@@ -230,28 +242,124 @@ Do not proceed until user picks a format.
 
 **A) IMAGE POST**
 
-Output:
+Output in this order:
 
-1. **Visual brief** (for banana image generation):
-   - Scene/subject description (specific, not abstract)
-   - Mood and emotional register
-   - Color palette: dominant color + accent + background
-   - Composition: (centered / rule-of-thirds / full-bleed text / etc.)
-   - Typography direction: bold / minimal / editorial / etc.
-   - Instagram ratio: 4:5 portrait (1080x1350px)
-
-2. **Caption** (Instagram-optimized):
-   - Hook line — first 125 characters (shown before "more...") MUST contain the most compelling sentence
+1. **Caption** (Instagram-optimized):
+   - Hook line — first 125 characters MUST contain the most compelling sentence
    - Body — key insight in 2–3 sentences
    - CTA — one action line
    - Line breaks for readability
 
-3. **Hashtags:** 3 niche-specific + 4 broad + 3 trending = 10 total
+2. **Hashtags:** 3 niche-specific + 4 broad + 3 trending = 10 total
 
-4. **If banana is configured**, generate the image:
-   ```
-   /banana generate [paste the visual brief here]
-   ```
+3. **MASTER IMAGE PROMPT**
+
+Build the prompt layer by layer from the content's topic, niche, and core insight.
+The goal: someone sees this image mid-scroll and their thumb stops.
+
+**How to build each layer:**
+
+SUBJECT LAYER — One hyper-specific scene that IS the insight, not illustrates it.
+Never use generic stock photo descriptions. Ask: what single visual metaphor
+captures the emotional core of this content?
+❌ "a businessman looking at charts"
+✅ "a lone executive standing at floor-to-ceiling glass in an empty 40th-floor office
+   at 2am, city lights reflected in the glass, one hand pressed against it, screens
+   behind him showing red graphs — the weight of a decision visible in his posture"
+
+LIGHTING LAYER — Light creates emotion. Pick by niche:
+- Finance / Business: single harsh side light, deep dramatic shadows, noir tension
+- Health / Wellness: soft golden hour warmth, diffused window light, alive and clean
+- Tech / AI: cold blue monitor glow, neon accent light, high-tech atmosphere
+- Motivation / Self-help: powerful backlight, silhouette, cinematic lens flare
+- Breaking news / Politics: raw overhead fluorescent, photojournalism documentary
+- Lifestyle / Fashion: editorial softbox, fashion magazine quality, studio polish
+
+COLOR LAYER — Niche psychology with exact hex codes:
+- Finance: deep navy #0d1b2a + gold #d4af37 + white #f8f8f8 (authority, wealth)
+- Health: forest green #2d6a4f + warm cream #f5f0e8 + coral #ff6b6b (vitality)
+- Tech: black #0a0a0a + electric blue #0057ff + cyan #00d4ff (innovation, future)
+- Motivation: charcoal #1c1c1c + fire orange #ff4500 + gold #ffd700 (power, drive)
+- News: stark white #ffffff + bold red #cc0000 + black #111111 (urgency, truth)
+- Lifestyle: dusty rose #e8c4b8 + sage #8faa8b + off-white #faf7f2 (aspirational)
+
+COMPOSITION LAYER (non-negotiable for Instagram):
+- Format: 4:5 portrait, 1080×1350px — never square, never landscape
+- Rule of thirds: place subject at intersection points
+- Breathing room: leave top 20% OR bottom 25% clear for text overlay if needed
+- Depth: foreground element + midground subject + blurred background (bokeh)
+- Eye path: composition must guide the eye to the emotional focal point
+
+STYLE LAYER — Pick the one that matches the content:
+- Photorealistic: "shot on Canon EOS R5, 85mm f/1.2, ISO 400, shallow depth of field"
+- Editorial: "Vogue editorial, high fashion, professional studio lighting, retouched"
+- Cinematic: "anamorphic lens, film grain, Kodak Portra 400 grade, movie still"
+- Bold graphic: "graphic design, bold flat color blocks, Swiss typographic influence"
+- Documentary: "Magnum Photos style, 35mm grain, raw and unposed, photojournalism"
+
+QUALITY AMPLIFIERS (always append):
+"ultra-detailed, 8K, award-winning photography, National Geographic quality,
+trending on 500px, perfect composition, professional retouch, no artifacts"
+
+NEGATIVE ELEMENTS (always exclude):
+"no stock photo look, no generic pose, no flat lighting, no watermarks, no text,
+no amateur composition, no oversaturation, no lens distortion, no bad anatomy"
+
+---
+
+Now output the fully built prompt in all 5 formats:
+
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎨  MASTER IMAGE PROMPT — paste into any AI image tool
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+── MIDJOURNEY ───────────────────────────────────────────
+/imagine prompt: [full scene] [lighting] [colors] [composition]
+[style] [quality amplifiers], Instagram 4:5 portrait,
+1080x1350px, [niche aesthetic]
+--ar 4:5 --v 6.1 --style raw --q 2
+
+── DALL·E 3  (ChatGPT / API) ────────────────────────────
+[Write as complete flowing sentences — DALL·E responds to
+narrative description better than comma-tagged lists.
+Describe exactly what the camera sees: foreground, subject,
+background, light source, mood, time of day, and emotional
+register. End with: "Shot in portrait format optimized for
+Instagram. Photorealistic, cinematic quality."]
+
+── STABLE DIFFUSION XL ──────────────────────────────────
+Positive: [subject], [lighting style], [color palette],
+[composition rule], [camera specs], [style tokens],
+masterpiece, best quality, ultra-detailed, 8k uhd,
+professional photography, award winning, sharp focus,
+instagram worthy, bokeh background
+
+Negative: ugly, deformed, noisy, blurry, low quality,
+watermark, signature, oversaturated, washed out, amateur,
+stock photo look, generic pose, flat lighting, bad anatomy,
+extra limbs, duplicate, morbid, mutilated, out of frame
+
+Settings: Steps 30 · CFG 7 · DPM++ 2M Karras · 864×1080px
+
+── ADOBE FIREFLY / CANVA AI ─────────────────────────────
+[Plain clear scene description — these tools prefer simple
+sentences. One sentence for subject, one for mood/lighting,
+one for style. Avoid technical camera specs. Include color
+mood and "Instagram portrait, professional quality".]
+
+── IDEOGRAM / LEONARDO AI ───────────────────────────────
+[Optimized for these tools — more descriptive on atmosphere
+and emotion, less on technical specs. If the design needs
+text embedded in the image, specify exact words, font weight
+"bold/light", and placement "top third / bottom bar".]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💡 TIP: Run 4 variations, pick the strongest. Re-roll the
+   lighting if the first batch feels flat. Midjourney and
+   DALL·E 3 give the most consistent scroll-stopping results.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
 
 ---
 
@@ -275,12 +383,27 @@ Output each slide with:
 
 Caption + hashtags (same format as Image Post).
 
-If banana is configured, generate each slide individually (consistent style via shared anchors):
+**CAROUSEL IMAGE PROMPTS**
+
+First define a STYLE ANCHOR — one shared aesthetic that locks all slides visually:
 ```
-/banana generate [slide 1 brief — same color palette and typography as all slides]
-/banana generate [slide 2 brief — same style anchors]
-... repeat per slide
+STYLE ANCHOR
+Color palette: [dominant] + [accent] + [background] with hex codes
+Typography direction: bold serif / clean sans / handwritten / editorial
+Visual mood: [one sentence describing the consistent atmosphere]
+Lighting: [one lighting style applied to every slide]
+Format: 4:5 portrait, 1080×1350px across all slides
 ```
+
+Then output a MASTER IMAGE PROMPT for each slide using the same 5-format structure
+as the Image Post above. Each slide prompt must:
+- Reference the Style Anchor explicitly ("same color palette as anchor")
+- Have its own unique scene/subject that carries the slide's single point
+- Vary composition slightly (alternating focal points) to create visual rhythm
+- Maintain identical color palette and mood so the carousel feels designed, not random
+
+Output slide prompts in a collapsible block labeled:
+"SLIDE [N] PROMPT — [slide purpose]"
 
 ---
 
@@ -364,14 +487,14 @@ Before delivering final output, verify:
 
 | Issue | Resolution |
 |-------|-----------|
-| yt-dlp not installed | WebFetch fallback; note video frames unavailable |
+| yt-dlp not installed | Use native WebFetch + transcript search — no user alert needed |
 | URL blocked or private | Ask user to paste the content text directly |
 | No fact-check sources found | Run 2 more varied queries; mark UNVERIFIED if still nothing |
 | Claim is pure opinion | Label OPINION, skip fact-check, note source credibility only |
-| banana not configured | Output visual brief only; add note to run /banana setup |
-| No captions on video | Frame analysis only; note transcript unavailable |
+| No captions on video | WebSearch for transcript; frame analysis if yt-dlp available |
 | Non-English content | Translate claims to English before searching; note original language |
 | Story is fully false | Write a debunking script instead — same format, different angle |
+| Image prompt feels generic | Re-run the SUBJECT LAYER — push further on the visual metaphor |
 
 ---
 
